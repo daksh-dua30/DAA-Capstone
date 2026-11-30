@@ -1,0 +1,42 @@
+=== SORTED PARCELS (8 total) ===
+  P2 -> dest=N2, wt=4kg, prio=70, deadline=1h
+  P6 -> dest=N4, wt=2kg, prio=40, deadline=1h
+  P3 -> dest=N5, wt=5kg, prio=95, deadline=2h
+  P1 -> dest=N4, wt=6kg, prio=85, deadline=2h
+  P8 -> dest=N2, wt=5kg, prio=80, deadline=2h
+  P7 -> dest=N5, wt=4kg, prio=60, deadline=3h
+  P4 -> dest=N3, wt=3kg, prio=55, deadline=3h
+  P5 -> dest=N1, wt=7kg, prio=75, deadline=4h
+
+=== 0/1 KNAPSACK DP TABLE ===
+Row\Cap |   0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15
+-------------------------------------------------------------------------
+Base (0)           |   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+P2 (w=4,p=70)      |   0   0   0   0  70  70  70  70  70  70  70  70  70  70  70  70
+P6 (w=2,p=40)      |   0   0  40  40  70  70 110 110 110 110 110 110 110 110 110 110
+P3 (w=5,p=95)      |   0   0  40  40  70  95 110 135 135 165 165 205 205 205 205 205
+P1 (w=6,p=85)      |   0   0  40  40  70  95 110 135 135 165 165 205 205 220 220 250
+P8 (w=5,p=80)      |   0   0  40  40  70  95 110 135 135 165 175 205 215 220 245 250
+P7 (w=4,p=60)      |   0   0  40  40  70  95 110 135 135 165 175 205 215 225 245 265
+P4 (w=3,p=55)      |   0   0  40  55  70  95 110 135 150 165 190 205 220 230 260 270
+P5 (w=7,p=75)      |   0   0  40  55  70  95 110 135 150 165 190 205 220 230 260 270
+
+=== PACKED TRIP PLAN (Priority: 270, Weight: 15/15kg) ===
+  P6 -> dest=N4, wt=2kg, prio=40
+  P3 -> dest=N5, wt=5kg, prio=95
+  P8 -> dest=N2, wt=5kg, prio=80
+  P4 -> dest=N3, wt=3kg, prio=55
+
+=== SHORTEST PATHS FROM DEPOT ===
+  Depot -> Depot: dist=0.0, path=Depot
+  Depot -> N1: dist=4.0, path=Depot -> N1
+  Depot -> N2: dist=2.0, path=Depot -> N2
+  Depot -> N3: dist=5.0, path=Depot -> N2 -> N3
+  Depot -> N4: dist=8.0, path=Depot -> N2 -> N4
+  Depot -> N5: dist=9.0, path=Depot -> N2 -> N3 -> N5
+
+=== DELIVERY ROUTE ===
+  Order: Depot -> N2 -> N3 -> N5 -> N4 -> Depot
+  Total Distance: 19.0
+
+=== VERIFICATION: ALL CHECKS PASSED ===

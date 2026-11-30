@@ -1,47 +1,50 @@
 # Mini-Courier Planner (DAA Capstone Assignment)
 
-An individual Python prototype implementing an intelligent courier planning pipeline combining sorting, dynamic programming, graph shortest paths, and nearest-neighbor route approximation.
+An individual Python prototype implementing an intelligent courier planning pipeline combining Merge Sort, 0/1 Knapsack Dynamic Programming, Dijkstra's shortest-path algorithm, and Nearest-Neighbor tour approximation[cite: 1, 3].
 
 ## Project Structure
 
 ```text
-MINI_COURIER_PLANNER/
-├── planner.py
+mini_courier_planner/
+├── charts/
+│   └── runtime_comparison.png
+├── datasets/
+│   ├── small_dataset.json
+│   └── large_dataset.json
+├── outputs/
+│   └── sample_execution_output.txt
+├── benchmark.py
+├── graph_routing.py
+├── knapsack.py
 ├── main.py
-├── benchmarks.py
-├── README.md
-├── data/
-│   └── sample_data.json
-└── outputs/
-    ├── benchmark_results.csv
-    └── runtime_comparison.png
+├── models.py
+├── sorting.py
+└── README.md
 ```
 
-## Phase-by-Phase Architecture
+## Modules & Algorithmic Overview
 
-1. **Phase 1 — Problem Design & Data Modeling:**
-   - **Parcel:** `parcel_id`, `destination`, `weight` (integer kg), `priority` (integer importance), `deadline_hour` (integer hours).
-   - **Graph:** Weighted directed/undirected adjacency list (`dict[str, list[tuple[str, float]]]`).
-   - **Pipeline:** Sort parcels $\rightarrow$ Select optimal subset for one trip via 0/1 Knapsack DP $\rightarrow$ Compute shortest paths via Dijkstra $\rightarrow$ Build delivery sequence via Nearest-Neighbor TSP approximation $\rightarrow$ Benchmark and visualize runtimes.
-2. **Phase 2 — Package Prioritization & Box Filling:**
-   - **Merge Sort:** Sorts parcels by `(deadline_hour ASC, priority DESC)` in $O(n \log n)$ time and $O(n)$ space.
-   - **0/1 Knapsack DP:** Selects parcels maximizing total priority within `trip_capacity` in $O(n \cdot W)$ time and $O(n \cdot W)$ space (with backtracking to recover packed items).
-3. **Phase 3 — Route Maker & Graph Processing:**
-   - **Dijkstra's Algorithm:** Computes shortest distances and parent paths from a source node using a binary min-heap in $O((V + E) \log V)$ time and $O(V)$ space.
-   - **Nearest-Neighbor TSP Heuristic:** Greedily visits the nearest unvisited destination from the current stop using Dijkstra shortest distances, optionally returning to the depot.
-4. **Phase 4 — Performance Testing & Optimization:**
-   - Benchmarks across small and larger synthetic instances using `time.perf_counter()` and exports `outputs/benchmark_results.csv` and `outputs/runtime_comparison.png`.
-   - **Optimization Opportunities:**
-     - Precompute shortest-path distance matrices once per unique stop rather than re-running Dijkstra inside every Nearest-Neighbor step.
-     - Use a 1D rolling DP array when only maximum priority (without item reconstruction) is needed to reduce space from $O(n \cdot W)$ to $O(W)$.
-     - Apply a **2-opt** local search pass after Nearest-Neighbor to reduce tour length on larger stop sets.
-5. **Phase 5 — Demonstration & Submission:**
-   - Includes sample data, automated correctness checks, runtime charts, and CLI outputs ready for demonstration and viva.
+- **Phase 1 — Data Models & Pipeline (`models.py`, `main.py`):** Defines `Parcel`, `TripPlan`, and the weighted adjacency-list `Graph` representation, orchestrating parcel sorting, trip packing, shortest paths, and tour generation[cite: 1, 3].
+- **Phase 2 — Package Prioritization & Box Filling (`sorting.py`, `knapsack.py`):**
+  - **Merge Sort (`merge_sort_parcels`):** Orders parcels by `(deadline_hour ASC, priority DESC)` in $O(n \log n)$ time and $O(n)$ space.
+  - **0/1 Knapsack DP (`knapsack_pack_parcels`):** Selects the highest-priority parcel subset within integer `trip_capacity` in $O(n \cdot W)$ time and $O(n \cdot W)$ space, with backtracking to reconstruct selected items and `format_dp_table` to display the DP table on small inputs.
+- **Phase 3 — Route Maker & Graph Processing (`graph_routing.py`):**
+  - **Dijkstra's Algorithm (`dijkstra_shortest_paths`, `reconstruct_path`):** Computes shortest paths and distances from the depot using a min-heap in $O((V + E) \log V)$ time and $O(V)$ space.
+  - **Nearest-Neighbor Tour (`nearest_neighbor_tour`):** Greedily visits unvisited delivery stops using Dijkstra shortest-path distances, optionally returning to the depot.
+- **Phase 4 — Performance Testing & Optimization (`benchmark.py`):** Benchmarks across small and larger synthetic problem sizes using `time.perf_counter()` and saves the scaling chart to `charts/runtime_comparison.png`[cite: 1, 3].
+- **Phase 5 — Execution Trace & Submission (`outputs/sample_execution_output.txt`):** Stores sample pipeline output alongside datasets and charts for reporting, demonstration, and viva[cite: 1, 3].
 
-## How to Run
+## Setup & Execution
 
 ```bash
 pip install matplotlib
-python main.py
-python benchmarks.py
+python main.py --dataset small --save-sample
+python main.py --dataset large --generate-large
+python benchmark.py
 ```
+
+## Optimization Notes (Phase 4)
+
+- **Precomputing shortest paths:** Running Dijkstra inside every Nearest-Neighbor step repeats work when stops repeat; precomputing distances across unique stops reduces redundant heap searches.
+- **DP memory trade-off:** A 1D rolling DP table can lower space from $O(n \cdot W)$ to $O(W)$ when item backtracking is not required.
+- **Tour refinement:** Adding a **2-opt** local improvement pass after Nearest-Neighbor can shorten routes on larger stop sets.

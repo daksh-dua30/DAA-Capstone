@@ -1,0 +1,23 @@
+{
+  "depot": "Depot",
+  "trip_capacity": 15,
+  "return_to_depot": true,
+  "graph": {
+    "Depot": [["N1", 4], ["N2", 2], ["N3", 8]],
+    "N1": [["Depot", 4], ["N2", 5], ["N4", 7]],
+    "N2": [["Depot", 2], ["N1", 5], ["N3", 3], ["N4", 6]],
+    "N3": [["Depot", 8], ["N2", 3], ["N5", 4]],
+    "N4": [["N1", 7], ["N2", 6], ["N5", 2]],
+    "N5": [["N3", 4], ["N4", 2], ["Depot", 9]]
+  },
+  "parcels": [
+    {"parcel_id": "P1", "destination": "N4", "weight": 6, "priority": 85, "deadline_hour": 2},
+    {"parcel_id": "P2", "destination": "N2", "weight": 4, "priority": 70, "deadline_hour": 1},
+    {"parcel_id": "P3", "destination": "N5", "weight": 5, "priority": 95, "deadline_hour": 2},
+    {"parcel_id": "P4", "destination": "N3", "weight": 3, "priority": 55, "deadline_hour": 3},
+    {"parcel_id": "P5", "destination": "N1", "weight": 7, "priority": 75, "deadline_hour": 4},
+    {"parcel_id": "P6", "destination": "N4", "weight": 2, "priority": 40, "deadline_hour": 1},
+    {"parcel_id": "P7", "destination": "N5", "weight": 4, "priority": 60, "deadline_hour": 3},
+    {"parcel_id": "P8", "destination": "N2", "weight": 5, "priority": 80, "deadline_hour": 2}
+  ]
+}
